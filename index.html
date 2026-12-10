@@ -17,7 +17,7 @@
         <header class="entry-head">
           <p class="entry-eyebrow">卒業研究 タイピングゲーム実験</p>
           <h1>タイピング練習</h1>
-          <p class="entry-meta"><span>所要時間 <strong>20〜30分</strong></span><span>パソコンとキーボードで参加</span></p>
+          <p class="entry-meta"><span>所要時間 <strong>15〜25分</strong></span><span>パソコンとキーボードで参加</span></p>
         </header>
         <p id="device-warning" class="device-warning" style="display:none;">スマートフォン・タブレットではなく、<strong>パソコンとキーボード</strong>で参加してください。</p>
 
@@ -25,7 +25,7 @@
           <h2 class="entry-flow-title">全体の流れ</h2>
           <ol class="tl">
             <li class="tl-q"><span class="tl-name">アンケート<small>ゲームを始める前の質問です</small></span><span class="tl-time">数分</span></li>
-            <li class="tl-play"><span class="tl-name">プレイ<small>画面上部に残り時間が出ます</small></span><span class="tl-time">10分</span></li>
+            <li class="tl-play"><span class="tl-name">プレイ<small>画面上部に残り時間が出ます</small></span><span class="tl-time">5分</span></li>
             <li class="tl-q"><span class="tl-name">アンケート<small>回答は自動で送信されます。そのあと希望すれば、最大10分追加で遊べます（任意）</small></span><span class="tl-time">約5分</span></li>
           </ol>
           <details class="howto">
@@ -366,8 +366,8 @@
 
   <script src="icons.js"></script>
   <script src="survey-data.js"></script>
-  <script src="post-survey-items.js?v=20261126e"></script>
-  <script src="study-flow.js?v=20261126e"></script>
+  <script src="post-survey-items.js?v=20261210"></script>
+  <script src="study-flow.js?v=20261210"></script>
   <script>
     'use strict';
     // 参加者番号を3で割った余りで3群に割り付ける。番号を送信するまでは
@@ -379,9 +379,9 @@
     // 番号を 1, 2, 3, … の順に配れば、3人ごとに各群1人ずつになる（各群の人数がそろう）。
     (function () {
       const GROUP_CONFIG = {
-        A: { template: 'tpl-group-a', script: 'script.js?v=20261126f' },
-        B: { template: 'tpl-group-b', script: 'script-survey-only.js?v=20261126e' },
-        C: { template: 'tpl-group-c', script: 'script-no-diagnosis.js?v=20261126e' },
+        A: { template: 'tpl-group-a', script: 'script.js?v=20261210' },
+        B: { template: 'tpl-group-b', script: 'script-survey-only.js?v=20261210' },
+        C: { template: 'tpl-group-c', script: 'script-no-diagnosis.js?v=20261210' },
       };
 
       function groupForParticipant(n) {
