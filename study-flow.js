@@ -2,7 +2,7 @@
    流れ（修正版アンケート v1 2026-11-16 に準拠）
      番号入力 → T0 はじめの4問（BG1〜4）→ 群ごとの開始準備（AI対話・アンケート・診断なし）
      → T1 診断後の質問（ONB1〜4・S1）。診断の結果画面で「練習の準備へ」を押した直後に出す（診断なし群はT0の直後）
-     → 練習の準備 → 全群共通のプレイ10分 → T2 アンケート（追加プレイを選ぶ前）
+     → 練習の準備 → 全群共通のプレイ5分 → T2 アンケート（追加プレイを選ぶ前）
      → 任意の追加プレイ（最大10分・いつでも終了できる・再診断なし）
    - 開始前の手続き・プレイ開始などの時刻を記録する（クリックを横取りして記録するので、各群のスクリプトはほぼ変更不要）
    - アンケートの回答は、記録した時刻・診断結果などと一緒に /api/save-survey へ自動送信する
@@ -12,10 +12,10 @@
 (function () {
   'use strict';
 
-  const REQUIRED_PLAY_MS = 10 * 60 * 1000;  // 全群共通のプレイ：初回のスタートから10分
-  const MAX_PLAY_MS = REQUIRED_PLAY_MS;     // 10分たったら、アンケートを送信するまで新しいプレイは始められない
+  const REQUIRED_PLAY_MS = 5 * 60 * 1000;   // 全群共通のプレイ：初回のスタートから5分（2026-12-10 に10分から変更）
+  const MAX_PLAY_MS = REQUIRED_PLAY_MS;     // 5分たったら、アンケートを送信するまで新しいプレイは始められない
   const EXTRA_PLAY_MS = 10 * 60 * 1000;     // アンケート送信後の任意の追加プレイ：最大10分（最初の追加プレイの開始から）
-  const ITEMS_VERSION = '2026-11-26d';
+  const ITEMS_VERSION = '2026-12-10';
 
   const KEYS = {
     events: 'gtp_study_events',
@@ -98,7 +98,7 @@
         // 最初のプレイの前に、T0（未回答なら）とT1に答えてもらう
         if (!stageDone('T0')) return block(() => openStage('T0'));
         if (!stageDone('T1')) return block(() => openStage('T1'));
-        // 10分たったら、アンケートを送信するまでプレイを始められない（押したらアンケートへ）
+        // 5分たったら、アンケートを送信するまでプレイを始められない（押したらアンケートへ）
         if (playGated()) return block(() => openStage('T2'));
       } else if (!isAiTrial() && extraState().phase === 'over') {
         // 追加プレイ（最大10分）が終わった
@@ -145,7 +145,7 @@
     if (elapsed < MAX_PLAY_MS) return { phase: 'free', elapsed, remaining: MAX_PLAY_MS - elapsed };
     return { phase: 'over', elapsed, remaining: 0 };
   }
-  // 10分のプレイが終わり、まだアンケートを送信していない
+  // 5分のプレイが終わり、まだアンケートを送信していない
   function playGated() {
     const ph = playState().phase;
     return (ph === 'free' || ph === 'over') && !load(KEYS.submitted, null);
@@ -210,9 +210,9 @@
       else if (ex.phase === 'notStarted') text = 'アンケート送信済み｜追加プレイは任意・最大10分です';
       else if (ex.phase === 'playing') text = `追加プレイ 残り ${fmtClock(ex.remaining)}｜いつでも終了できます`;
       else text = '追加プレイの時間（最大10分）が終わりました';
-    } else if (st.phase === 'notStarted') text = 'プレイ時間：約10分';
+    } else if (st.phase === 'notStarted') text = 'プレイ時間：約5分';
     else if (st.phase === 'required') text = `アンケートまで あと ${fmtClock(st.remaining)}`;
-    else text = '10分のプレイ終了｜アンケートに答えてください';
+    else text = '5分のプレイ終了｜アンケートに答えてください';
     p.textContent = text;
     p.dataset.phase = st.phase;
     p.style.display = 'block';
@@ -281,10 +281,10 @@
       again.style.display = '';
       if (back) back.style.display = '';
     } else {
-      // 10分たったら、まずアンケート（回答後は、希望すれば最大10分追加で遊べる）
+      // 5分たったら、まずアンケート（回答後は、希望すれば最大10分追加で遊べる）
       mark('freeChoiceShown');
       box.style.display = 'block';
-      note.innerHTML = '<strong>10分のプレイが終わりました。</strong><br>ここでアンケートに答えてください。';
+      note.innerHTML = '<strong>5分のプレイが終わりました。</strong><br>ここでアンケートに答えてください。';
       again.style.display = 'none';
       if (back) back.style.display = 'none';
     }
@@ -489,7 +489,7 @@
       openStage('T1');
       return;
     }
-    // T0（診断のある群）→ 診断へ。T1 → 練習の準備画面へ（ここから全群共通の10分のプレイ）
+    // T0（診断のある群）→ 診断へ。T1 → 練習の準備画面へ（ここから全群共通の5分のプレイ）
     closeSurvey();
   }
   function hasNoDiagnosis() { return participant().group === 'C'; }
